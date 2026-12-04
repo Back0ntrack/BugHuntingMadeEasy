@@ -157,3 +157,5 @@
   * [Linux Privilege Escalation](infrastructure/privilege-escalation/linux-privilege-escalation.md)
   * [Windows Privilege Escalation](infrastructure/privilege-escalation/windows-privilege-escalation.md)
 * [Pivoting, Tunnelling and Port Forwarding](infrastructure/pivoting-tunnelling-and-port-forwarding.md)
+* [THM/HTB](infrastructure/thm-htb/README.md)
+  * [SideQuest - 1: The Unwinnable Game](infrastructure/thm-htb/sidequest-1-the-unwinnable-game.md)
