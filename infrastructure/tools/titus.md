@@ -71,7 +71,7 @@ titus scan --docker vulnerables/web-dvwa:latest --output ./dvwa_results.ds
 _You must add `--token $GITHUB_TOKEN` in order to **access private repositories and get higher GitHub API rate limits**._
 {% endhint %}
 
-### Git
+### - Git
 
 ```bash
 titus scan --git https://github.com/BonJarber/SecretsTest --output ./demo_git_results.ds
@@ -87,7 +87,7 @@ titus scan --git https://github.com/BonJarber/SecretsTest --output ./demo_git_re
 
 ## ENUM
 
-### &#x20;GitHub
+### &#x20;- GitHub
 
 ```bash
 titus enum github BonJarber/SecretsTest --output ./github_direct.ds
@@ -95,7 +95,7 @@ titus enum github BonJarber/SecretsTest --output ./github_direct.ds
 
 <figure><img src="../../.gitbook/assets/image (2021).png" alt=""><figcaption></figcaption></figure>
 
-### GitLab&#x20;
+### - GitLab&#x20;
 
 ```bash
 titus enum gitlab [namespace/project] --output gitlab_results.ds
@@ -119,7 +119,7 @@ titus enum gitlab [namespace/project] --output gitlab_results.ds
 
 ## Result View
 
-### Using Report Command
+### - Report
 
 ```bash
 titus report --datastore <location where you stored>
@@ -131,7 +131,7 @@ titus report --datastore <location where you stored>
 _Note: Secrets marked as rejected using the `explore` command will not appear in the above results. Use `--show-rejected` to view them._
 {% endhint %}
 
-### Using Explore command
+### - Explore&#x20;
 
 ```bash
 titus explore --datastore ./share-result.ds
