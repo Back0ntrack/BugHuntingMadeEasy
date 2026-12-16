@@ -33,7 +33,7 @@ Available Commands:
   version     Show version information
 ```
 
-## COMPLETION
+## AUTO-COMPLETION
 
 <mark style="color:$tint;">Enable completion for your</mark> <mark style="color:$tint;"></mark><mark style="color:$tint;">**current Bash session**</mark><mark style="color:$tint;">. Allows us to use</mark> <mark style="color:$tint;"></mark><mark style="color:$tint;">`tab`</mark> <mark style="color:$tint;"></mark><mark style="color:$tint;">to identify the commands.</mark>&#x20;
 
@@ -164,9 +164,111 @@ titus explore --datastore ./share-result.ds
 
 <figure><img src="../../.gitbook/assets/image (2016).png" alt=""><figcaption></figcaption></figure>
 
-#### Options in interactive GUI of Explore
+#### Options
 
 * `f/d`: Switch focus between findings and details.
 * `a/r`: Accept or reject a secret. Rejected secrets are excluded from `titus report` by default.
 * `c`: Add a comment to a secret.
 * `o`: Open the source file.
+
+## Rules&#x20;
+
+The rules are strict regex with help of which the titus finds secrets.&#x20;
+
+### Rule - 1:&#x20;
+
+Let's create a simple rule to identify: `R0bensive` with minimum required things.
+
+```yaml
+rules:
+  - name: Checking R0bensive string
+  # Name => used in reports & can be any string.
+    id: "rb.finder"
+  # id => Globally Unique identifier for rule 
+    base_score: 50
+  # base score => risk score for a finding produced by that rule. 
+    pattern: '(?i)\b(R0bensive)\b'
+# (?i) ==> Ignores uppercase and lowercase differences. 
+# \b ==> Makes a boundary before and after word. Will not detect R0bensive123,myR0bensive
+# (<pattern>) ==> Parentheses creates a capture group which will capture <pattern>
+```
+
+<figure><img src="../../.gitbook/assets/image (2027).png" alt=""><figcaption></figcaption></figure>
+
+### Capture Group
+
+The next rule includes IP capturing with capture group name. The capture group matches and return exact things that it has captured :
+
+```yaml
+rules:
+  - name: "IPv4 Address"
+    id: "custom.ipv4.1"
+    base_score: 10
+    pattern: (?P<ip>\d{1,3}(\.\d{1,3}){3})
+# ?P<ip> = ip is the name for capture group 
+# \d{1,3} ==> matches one to three digits 
+# \. ==> matches the dot
+# \d{1,3}{3} => again match one to three digits three times. 
+```
+
+<figure><img src="../../.gitbook/assets/image (2028).png" alt=""><figcaption></figcaption></figure>
+
+### Non-Capturing Group
+
+Non-capturing group helps identify the secret and capturing group help extracts the actual secret. Let's understand with a rule:&#x20;
+
+```yaml
+rules:
+  - name: "Generic Secret"
+    id: "custom.secret.1"
+    base_score: 20
+    pattern: '(?i)\b(?:password|token|apikey)=(?P<secret>[a-zA-Z0-9]+)\b'
+# (?:<pattern> ==> <pattern> enclosed in (?:....) is part of non-capturing group. 
+# Non-capturing group:
+  # Non-capturing group just tries to match and leave there. 
+  #  It will matches for string like password/token/apikey
+# Caputring group: 
+# (<pattern>) ==> pattern enclosed in parentheses () is part of capturing group. 
+# ?P<secret> ==> secret is the name of the capture group
+# [a-zA-Z0-9] ==> Matches uppercase letter, lowercase letters and numbers 
+# + ==> Matches one or more occurences  
+```
+
+<figure><img src="../../.gitbook/assets/image (2030).png" alt=""><figcaption></figcaption></figure>
+
+<figure><img src="../../.gitbook/assets/image (2029).png" alt=""><figcaption></figcaption></figure>
+
+### Pattern Requirement
+
+**`pattern_requirements`** adds mandatory conditions that the captured value must satisfy.
+
+```yaml
+rules:
+  - name: "Password Requirements"
+    id: "custom.requirements.1"
+    base_score: 30
+    pattern: '(?i)\bpassword=(?P<secret>[a-zA-Z0-9]+)\b'
+    pattern_requirements:
+      min_digits: 1
+```
+
+<figure><img src="../../.gitbook/assets/image (2031).png" alt=""><figcaption></figcaption></figure>
+
+#### Options available:&#x20;
+
+* `min_digits: 2` — require at least two digits.
+* `min_uppercase: 1` — require at least one uppercase letter.
+* `min_lowercase: 1` — require at least one lowercase letter.
+* `min_special_chars: 1` — require at least one special character.
+* `special_chars: "!@#"` — count only `!`, `@`, or `#` as special characters. Use with `min_special_chars`.
+* `ignore_if_contains: ["demo", "sample"]` — discard matches containing either word, regardless of case.
+
+### Other things (No impact on findings)
+
+* **Examples**: Pattern that should match. used for test cases. but have no impact in run time of titus.&#x20;
+* **Negative examples**: Pattern that should not match. again used for test cases.&#x20;
+* **References**: List links that explains the format or service the rule is for. For personal understanding&#x20;
+* **Categories**: Labels the kind of thing a rule detects. For personal&#x20;
+
+
+
