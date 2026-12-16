@@ -134,6 +134,7 @@
   * [Metasploit Framework](infrastructure/tools/metasploit-framework.md)
   * [Hashcat (HC)](infrastructure/tools/hashcat-hc.md)
   * [John (JtR)](infrastructure/tools/john-jtr.md)
+  * [Titus](infrastructure/tools/titus.md)
 * [Enumeration and Exploitation](infrastructure/enumeration-and-exploitation/README.md)
   * [Pentesting FTP](infrastructure/enumeration-and-exploitation/pentesting-ftp.md)
   * [Pentesting SSH](infrastructure/enumeration-and-exploitation/pentesting-ssh.md)
