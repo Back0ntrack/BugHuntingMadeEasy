@@ -79,9 +79,22 @@ titus scan --git https://github.com/BonJarber/SecretsTest --output ./demo_git_re
 
 <figure><img src="../../.gitbook/assets/image (2018).png" alt=""><figcaption></figcaption></figure>
 
+### - Parsing Specific Files&#x20;
+
+**Options available**: `xlsx`, `docx`, `pdf`, `zip` or `all`
+
+```bash
+titus scan ~/machines --extract zip --output ./specific_files_parsing.ds
+```
+
+<figure><img src="../../.gitbook/assets/image (2023).png" alt=""><figcaption></figcaption></figure>
+
+<mark style="color:$danger;">**Note: The default Titus rules do not detect secrets when the spreadsheet follows the structure of the first table below.**</mark>
+
+<figure><img src="../../.gitbook/assets/image (2026).png" alt=""><figcaption></figcaption></figure>
+
 ### Useful Search Options&#x20;
 
-* `--extract extensions`: Extract secrets from specified extensions files only.&#x20;
 * `--rules <path>`: Will use only custom rules present at specified path.&#x20;
 * `--validate`: Validate detected secrets against their source APIs.&#x20;
 
@@ -117,9 +130,21 @@ titus enum gitlab [namespace/project] --output gitlab_results.ds
 * `trello`: Scan Trello boards for secrets
 * `zendesk`: Scan a Zendesk instance for secrets
 
+## Analyze
+
+Used to validate secrets against `aws`, `github` and `gitlab`.&#x20;
+
+```bash
+titus analyze --file <credential file> --type [aws/github/gitlab] 
+```
+
+<figure><img src="../../.gitbook/assets/image (2025).png" alt=""><figcaption></figcaption></figure>
+
 ## Result View
 
 ### - Report
+
+* raw view of the findings.&#x20;
 
 ```bash
 titus report --datastore <location where you stored>
@@ -139,12 +164,9 @@ titus explore --datastore ./share-result.ds
 
 <figure><img src="../../.gitbook/assets/image (2016).png" alt=""><figcaption></figcaption></figure>
 
-#### Other Options in interactive GUI of Explore
+#### Options in interactive GUI of Explore
 
 * `f/d`: Switch focus between findings and details.
 * `a/r`: Accept or reject a secret. Rejected secrets are excluded from `titus report` by default.
 * `c`: Add a comment to a secret.
 * `o`: Open the source file.
-
-
-
