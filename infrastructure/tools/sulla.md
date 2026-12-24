@@ -7,6 +7,7 @@
 {% code overflow="wrap" %}
 ```bash
 wget -O sulla https://github.com/praetorian-inc/Sulla/releases/latest/download/sulla-linux-amd64
+chmod u+x ./sulla
 cp ./sulla /usr/bin/sulla
 ```
 {% endcode %}
@@ -114,21 +115,39 @@ Target file format (one per line):
 ```
 {% endcode %}
 
-## Identify Shares across domain&#x20;
+## Lab Setup
+
+### Machines Setup
+
+<figure><img src="../../.gitbook/assets/image (2042).png" alt=""><figcaption></figcaption></figure>
+
+### Share Inventory&#x20;
+
+<figure><img src="../../.gitbook/assets/image (2043).png" alt=""><figcaption></figcaption></figure>
+
+## Identify Shares&#x20;
 
 **Flags:** _`--discovery-only`_ or _`-do`_
 
 {% code overflow="wrap" %}
 ```bash
-sulla -d <domain> -u <user> -p <password> --discovery-only -dns <generally dc ip>
+sulla -d <domain> -u <user> -p <password> --discovery-only 
 ```
 {% endcode %}
 
-<figure><img src="../../.gitbook/assets/Screenshot_2026-12-19_19-20-12.png" alt=""><figcaption></figcaption></figure>
+
+
+{% hint style="info" %}
+_The `--discovery-only` option can only be used during domain-wide discovery._
+{% endhint %}
 
 ## Specific Share Scanning&#x20;
 
-### 1. Single Share Scanning (`-s`)
+### 1. Single Share (`-s`)
+
+{% hint style="info" %}
+_Note that the `-h` and `-s` flags must always be used together._
+{% endhint %}
 
 {% code overflow="wrap" %}
 ```bash
@@ -136,15 +155,17 @@ sulla -h <target machine> -s <specific share> -d <domain> -u <user> -p <password
 ```
 {% endcode %}
 
-<figure><img src="../../.gitbook/assets/Screenshot_2026-12-19_19-13-27.png" alt=""><figcaption></figcaption></figure>
 
-### 2. File Based Share Scanning (`-tf`)
+
+### 2. File Based  (`-tf`)
 
 {% code overflow="wrap" expandable="true" %}
 ```bash
 sulla -tf <tfile> -u <user> -p <password> 
 ```
 {% endcode %}
+
+
 
 ## Filtering&#x20;
 
@@ -153,7 +174,7 @@ sulla -tf <tfile> -u <user> -p <password>
 **Flags:** _`--exclude-directories`_ or  _`-xd`_
 
 {% code overflow="wrap" expandable="true" %}
-```
+```bash
 sulla -h <target> -s <share> --u <username> -p <password> --exclude-directories '<directory>'
 ```
 {% endcode %}
@@ -280,11 +301,9 @@ sulla -h <target> -s <share name> -d <domain> -u <username> -p <password> --no-d
 
 
 
-* `--full`: Disables quick mode.&#x20;
-
 ### 3. Other Filters
 
-1. _`--exclude-extensions`_ **or** _`-xd`_**:** Excludes specified file extensions from scanning.
+1. _`--exclude-extensions`_ **or** _`-xe`_**:** Excludes specified file extensions from scanning.
 2. _`--exclude-shares`_ **or** _`-xs`_**:** Excludes specified file shares from scanning.
 
 
