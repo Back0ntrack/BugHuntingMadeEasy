@@ -136,6 +136,7 @@
   * [John (JtR)](infrastructure/tools/john-jtr.md)
   * [Titus](infrastructure/tools/titus.md)
   * [Sulla](infrastructure/tools/sulla.md)
+  * [SMBCrawler](infrastructure/tools/smbcrawler.md)
 * [Enumeration and Exploitation](infrastructure/enumeration-and-exploitation/README.md)
   * [Pentesting FTP](infrastructure/enumeration-and-exploitation/pentesting-ftp.md)
   * [Pentesting SSH](infrastructure/enumeration-and-exploitation/pentesting-ssh.md)
