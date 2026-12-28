@@ -37,6 +37,8 @@
     * [RDP (3389)](prerequisites/network-testing-essentials/network-ports-and-services/rdp-3389.md)
     * [WinRM (5985)](prerequisites/network-testing-essentials/network-ports-and-services/winrm-5985.md)
   * [Subnetting](prerequisites/network-testing-essentials/subnetting.md)
+* [Active Directory Essentials](prerequisites/active-directory-essentials/README.md)
+  * [Active Directory Structure](prerequisites/active-directory-essentials/active-directory-structure.md)
 
 ## Microsoft Cloud and AI Honors <a href="#cloud" id="cloud"></a>
 
@@ -162,4 +164,6 @@
 * [Pivoting, Tunnelling and Port Forwarding](infrastructure/pivoting-tunnelling-and-port-forwarding.md)
 * [THM/HTB](infrastructure/thm-htb/README.md)
   * [SideQuest - 1: The Unwinnable Game](infrastructure/thm-htb/sidequest-1-the-unwinnable-game.md)
-  * [Touch\_HTB\_Walkthrough](infrastructure/thm-htb/touch_htb_walkthrough.md)
+  * [Touch HTB Walkthrough](infrastructure/thm-htb/touch-htb-walkthrough.md)
+
+## Active Directory
