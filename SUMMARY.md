@@ -39,6 +39,7 @@
   * [Subnetting](prerequisites/network-testing-essentials/subnetting.md)
 * [Active Directory Essentials](prerequisites/active-directory-essentials/README.md)
   * [Active Directory Structure](prerequisites/active-directory-essentials/active-directory-structure.md)
+  * [OUs, GPOs and ACLs](prerequisites/active-directory-essentials/ous-gpos-and-acls.md)
 
 ## Microsoft Cloud and AI Honors <a href="#cloud" id="cloud"></a>
 
